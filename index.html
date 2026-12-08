@@ -40,7 +40,7 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <div class="hero-bg" style="background-image:url('assets/living-room.jpg')"></div>
+    <div class="hero-bg" style="background-image:url('assets/beltola-lounge.jpg')"></div>
     <div class="container hero-inner">
       <div class="hero-copy">
         <span class="pill">✨ Now open in Beltola</span>
@@ -70,7 +70,7 @@
 
       <div class="loc-grid">
         <article class="loc-card">
-          <div class="loc-img" style="background-image:url('assets/lounge.jpg')">
+          <div class="loc-img" style="background-image:url('assets/beltola-bedroom-sofa.jpg')">
             <span class="badge badge-new">New</span>
           </div>
           <div class="loc-body">
@@ -93,7 +93,7 @@
         </article>
 
         <article class="loc-card">
-          <div class="loc-img" style="background-image:url('assets/bedroom-2.jpg')">
+          <div class="loc-img" style="background-image:url('assets/sarania-living-room.jpg')">
             <span class="badge badge-orig">Original</span>
           </div>
           <div class="loc-body">
@@ -165,11 +165,27 @@
         <span class="eyebrow">Take a look inside</span>
         <h2>Gallery</h2>
       </div>
-      <div class="gallery">
-        <figure class="g-item g-wide"><img src="assets/living-room.jpg" alt="Living room with red sofas and smart TV" loading="lazy"></figure>
-        <figure class="g-item g-tall"><img src="assets/lounge.jpg" alt="Lounge corner with glass table" loading="lazy"></figure>
-        <figure class="g-item"><img src="assets/bedroom.jpg" alt="Bedroom with double bed and wall art" loading="lazy"></figure>
-        <figure class="g-item"><img src="assets/bedroom-2.jpg" alt="Bedroom with study desk and curtains" loading="lazy"></figure>
+      <div class="g-tabs" role="tablist" aria-label="Choose homestay">
+        <button class="g-tab active" role="tab" aria-selected="true" data-filter="beltola">Beltola <span class="badge badge-new badge-inline">New</span></button>
+        <button class="g-tab" role="tab" aria-selected="false" data-filter="sarania">South Sarania</button>
+      </div>
+
+      <div class="gallery" data-show="beltola">
+        <!-- Beltola -->
+        <figure class="g-item g-wide" data-loc="beltola"><img src="assets/beltola-lounge.jpg" alt="Beltola: living room with red velvet sofas" loading="lazy"><figcaption>Living room</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-bedroom-sofa.jpg" alt="Beltola: bedroom with sofa and ottoman" loading="lazy"><figcaption>Bedroom with sofa</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-bedroom-curtain.jpg" alt="Beltola: double bed with blackout curtains" loading="lazy"><figcaption>Double room</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-bedroom-ac.jpg" alt="Beltola: air-conditioned bedroom" loading="lazy"><figcaption>AC bedroom</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-dining.jpg" alt="Beltola: dining table for six" loading="lazy"><figcaption>Dining area</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-kitchen.jpg" alt="Beltola: kitchen with induction cooktop and utensils" loading="lazy"><figcaption>Kitchen</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-bedroom-wardrobe.jpg" alt="Beltola: bedroom with wardrobe and AC" loading="lazy"><figcaption>Bedroom with wardrobe</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-kitchen-fridge.jpg" alt="Beltola: kitchen with refrigerator" loading="lazy"><figcaption>Fridge &amp; kitchen</figcaption></figure>
+        <figure class="g-item" data-loc="beltola"><img src="assets/beltola-bathroom.jpg" alt="Beltola: attached bathroom" loading="lazy"><figcaption>Attached bathroom</figcaption></figure>
+        <!-- South Sarania -->
+        <figure class="g-item g-wide" data-loc="sarania"><img src="assets/sarania-living-room.jpg" alt="South Sarania: living room with red sofas and smart TV" loading="lazy"><figcaption>Living room</figcaption></figure>
+        <figure class="g-item g-tall" data-loc="sarania"><img src="assets/sarania-lounge.jpg" alt="South Sarania: lounge corner with glass table" loading="lazy"><figcaption>Lounge corner</figcaption></figure>
+        <figure class="g-item" data-loc="sarania"><img src="assets/sarania-bedroom.jpg" alt="South Sarania: bedroom with double bed and wall art" loading="lazy"><figcaption>Bedroom</figcaption></figure>
+        <figure class="g-item" data-loc="sarania"><img src="assets/sarania-bedroom-2.jpg" alt="South Sarania: bedroom with study desk" loading="lazy"><figcaption>Bedroom with desk</figcaption></figure>
       </div>
     </div>
   </section>
@@ -295,6 +311,15 @@
       <p>© <span id="year"></span> The Traveller's Club, Guwahati. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button>
+    <img alt="">
+    <button class="lb-nav lb-next" aria-label="Next photo">&#8250;</button>
+    <p class="lb-cap"></p>
+  </div>
 
   <!-- ============ FLOATING WHATSAPP ============ -->
   <a class="wa-float" id="waFloat" href="https://wa.me/918638724657" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">

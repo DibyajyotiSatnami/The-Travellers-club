@@ -80,4 +80,46 @@ document.getElementById('bookingForm').addEventListener('submit', e => {
   window.open(waLink(number, lines.join('\n')), '_blank', 'noopener');
 });
 
+// ---------- Gallery tabs ----------
+const gallery = document.querySelector('.gallery');
+document.querySelectorAll('.g-tab').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('.g-tab').forEach(t => {
+    t.classList.toggle('active', t === tab);
+    t.setAttribute('aria-selected', t === tab);
+  });
+  gallery.dataset.show = tab.dataset.filter;
+}));
+
+// ---------- Lightbox ----------
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img');
+const lbCap = lb.querySelector('.lb-cap');
+let lbItems = [], lbIndex = 0;
+const showLb = i => {
+  lbIndex = (i + lbItems.length) % lbItems.length;
+  const fig = lbItems[lbIndex];
+  lbImg.src = fig.querySelector('img').src;
+  lbImg.alt = fig.querySelector('img').alt;
+  lbCap.textContent = `${fig.querySelector('figcaption').textContent} · ${lbIndex + 1} / ${lbItems.length}`;
+};
+gallery.addEventListener('click', e => {
+  const fig = e.target.closest('.g-item');
+  if (!fig) return;
+  lbItems = [...gallery.querySelectorAll(`[data-loc="${gallery.dataset.show}"]`)];
+  showLb(lbItems.indexOf(fig));
+  lb.hidden = false;
+  document.body.style.overflow = 'hidden';
+});
+const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; };
+lb.querySelector('.lb-close').addEventListener('click', closeLb);
+lb.querySelector('.lb-prev').addEventListener('click', () => showLb(lbIndex - 1));
+lb.querySelector('.lb-next').addEventListener('click', () => showLb(lbIndex + 1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
+  if (e.key === 'ArrowRight') showLb(lbIndex + 1);
+});
+
 document.getElementById('year').textContent = new Date().getFullYear();
